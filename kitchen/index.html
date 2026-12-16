@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Scott's Kitchen Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF6;
+    --paper-2:#F2F0E7;
+    --ink:#20261F;
+    --ink-soft:#5C6357;
+    --line:#DEDCD0;
+    --herb:#2F6B45;
+    --herb-deep:#234E33;
+    --herb-bright:#6BA368;
+    --ochre:#B27C22;
+    --ochre-soft:#F6EBD1;
+    --radius:14px;
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* ---------- header ---------- */
+  header.masthead{
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+    padding:56px 0 30px;
+  }
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ochre);
+    font-weight:600;
+  }
+  h1.title{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:800;
+    font-size:clamp(38px,7vw,68px);
+    line-height:.98;
+    letter-spacing:-.02em;
+    margin:14px 0 0;
+  }
+  .lede{
+    max-width:56ch;
+    color:var(--ink-soft);
+    margin:18px 0 0;
+    font-size:17px;
+  }
+  .lede b{color:var(--ink);font-weight:600;}
+
+  /* ---------- sticky nav ---------- */
+  nav.jump{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.jump .wrap{
+    display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+    padding-top:12px;padding-bottom:12px;
+  }
+  nav.jump a{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12.5px;letter-spacing:.04em;
+    text-decoration:none;color:var(--ink-soft);
+    border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;
+    transition:all .18s ease;
+    white-space:nowrap;
+  }
+  nav.jump a:hover,nav.jump a:focus-visible{
+    color:var(--herb-deep);border-color:var(--herb-bright);
+    background:#fff;outline:none;
+  }
+  nav.jump .count{margin-left:auto;color:var(--ink-soft);font-family:"IBM Plex Mono",monospace;font-size:12px;}
+
+  /* ---------- section ---------- */
+  section.cat{padding:52px 0 8px;}
+  .cat-head{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;border-bottom:2px solid var(--ink);padding-bottom:12px;}
+  .cat-head .num{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--herb);
+    font-weight:600;letter-spacing:.1em;
+  }
+  .cat-head h2{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:700;font-size:clamp(24px,3.4vw,34px);
+    letter-spacing:-.01em;margin:0;
+  }
+  .cat-head .sub{margin-left:auto;color:var(--ink-soft);font-size:13.5px;font-style:italic;}
+
+  /* ---------- grid + cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:22px;}
+  .grid.single{grid-template-columns:1fr;}
+
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 28px 26px;
+    display:flex;flex-direction:column;
+    box-shadow:0 1px 0 rgba(32,38,31,.03);
+    opacity:0;transform:translateY(14px);
+    transition:opacity .5s ease,transform .5s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card.in{opacity:1;transform:none;}
+  .card:hover{box-shadow:0 10px 30px -18px rgba(35,78,51,.35);border-color:#cfd5c5;}
+
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:2px;}
+  .servings{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;padding-top:5px;
+  }
+  .chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;}
+  .chip{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    color:#fff;background:var(--herb);
+    padding:5px 10px;border-radius:7px;letter-spacing:.02em;white-space:nowrap;
+  }
+  .chip.alt{background:var(--herb-deep);}
+
+  h3.recipe{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+    font-size:26px;line-height:1.05;letter-spacing:-.015em;margin:6px 0 6px;
+  }
+  .desc{color:var(--ink-soft);font-size:14.5px;margin:0 0 18px;}
+
+  /* signature: the simple version stamp */
+  .hook{
+    background:var(--ochre-soft);
+    border-left:4px solid var(--ochre);
+    border-radius:0 10px 10px 0;
+    padding:12px 16px;margin:0 0 20px;
+  }
+  .hook .lbl{
+    font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ochre);font-weight:600;display:block;margin-bottom:3px;
+  }
+  .hook .txt{font-size:15px;font-weight:500;color:var(--ink);line-height:1.4;}
+
+  .block-lbl{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--herb);font-weight:600;margin:0 0 9px;
+  }
+  ul.ings{list-style:none;margin:0 0 20px;padding:0;}
+  ul.ings li{
+    padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px;
+    display:flex;gap:10px;
+  }
+  ul.ings li:last-child{border-bottom:none;}
+  ul.ings .amt{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--herb-deep);min-width:88px;flex-shrink:0;}
+  .opt{color:var(--ink-soft);font-style:italic;}
+
+  ol.steps{margin:0 0 4px;padding:0;list-style:none;counter-reset:s;}
+  ol.steps li{
+    counter-increment:s;position:relative;padding:0 0 14px 34px;font-size:14.5px;
+  }
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:0;top:-1px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    color:var(--herb);background:var(--paper-2);border:1px solid var(--line);
+    width:23px;height:23px;border-radius:50%;display:grid;place-items:center;
+  }
+  ol.steps li:last-child{padding-bottom:0;}
+
+  .note{
+    margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:13.5px;color:var(--ink-soft);
+  }
+  .note b{color:var(--herb-deep);font-weight:600;}
+
+  /* spa water sub-grid */
+  .spa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:2px 26px;}
+  .spa{padding:12px 0;border-bottom:1px dashed var(--line);}
+  .spa .n{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ochre);font-weight:600;margin-right:7px;
+  }
+  .spa .name{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:15.5px;}
+  .spa .rec{display:block;color:var(--ink-soft);font-size:13px;margin-top:2px;}
+  .spa .pin{color:var(--herb-bright);font-size:11px;font-weight:600;}
+
+  footer{border-top:1px solid var(--line);margin-top:64px;padding:34px 0 60px;color:var(--ink-soft);font-size:13px;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  footer b{color:var(--ink);font-weight:600;}
+
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    header.masthead{padding:40px 0 24px;}
+    .card{padding:24px 20px;}
+    ul.ings .amt{min-width:74px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .card{opacity:1;transform:none;transition:none;}
+  }
+
+  @media print{
+    nav.jump{display:none;}
+    body{background:#fff;}
+    .card{opacity:1;transform:none;box-shadow:none;border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid;}
+    .card:hover{box-shadow:none;}
+    section.cat{break-inside:avoid;}
+    header.masthead{padding-top:0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <span class="eyebrow">Home kitchen · sous vide · Kuvings · cast iron</span>
+    <h1 class="title">Scott's Kitchen Index</h1>
+    <p class="lede">Twenty recipes worth keeping, built for weeknight repeatability and make-ahead prep. Each one leads with <b>the simple version</b> — the ratio or number to actually remember — with the full method underneath for when you want it. Imperial throughout.</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <div class="wrap">
+    <a href="#mains">Mains</a>
+    <a href="#soups">Soups &amp; Stock</a>
+    <a href="#sides">Sides &amp; Salads</a>
+    <a href="#sweets">Sweets</a>
+    <a href="#sips">Sips</a>
+    <span class="count">20 recipes</span>
+  </div>
+</nav>
+
+<!-- ================= MAINS ================= -->
+<section class="cat" id="mains">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">01</span>
+      <h2>Mains</h2>
+      <span class="sub">bag in the morning, finish at dinner</span>
+    </div>
+
+    <div class="grid">
+
+      <!-- Carne Asada -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 4</span>
+          <div class="chips"><span class="chip">133°F</span><span class="chip alt">2 hrs</span></div>
+        </div>
+        <h3 class="recipe">Sous Vide Carne Asada Flank Steak</h3>
+        <p class="desc">Citrus-marinated flank, cooked tender then seared hard. Batches beautifully for tacos, bowls, and salads all week.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">133°F for 2 hrs → screaming-hot sear → slice thin against the grain.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">1½ lb</span>flank steak</li>
+          <li><span class="amt">1</span>lime, juiced</li>
+          <li><span class="amt">1</span>orange, juiced</li>
+          <li><span class="amt">4</span>garlic cloves, minced</li>
+          <li><span class="amt">¼ cup</span>cilantro, chopped</li>
+          <li><span class="amt">2 tbsp</span>olive oil</li>
+          <li><span class="amt">1½ tsp</span>salt</li>
+          <li><span class="amt">1 tsp</span>ground cumin</li>
+          <li><span class="amt">1 tsp</span>chili powder</li>
+          <li><span class="amt">½ tsp</span>black pepper</li>
+          <li><span class="amt">½</span><span class="opt">jalapeño, seeded &amp; minced (optional)</span></li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Whisk the lime juice, orange juice, garlic, cilantro, olive oil, salt, cumin, chili powder, pepper, and jalapeño into a marinade.</li>
+          <li>Bag the steak with the marinade and seal. Cook the same day — don't let acidic marinade sit on raw meat overnight.</li>
+          <li>Sous vide at 133°F for 2 hrs (push to 3–4 hrs for extra tenderizing without overcooking).</li>
+          <li>Remove and pat very dry — a dry surface is what gives you a real crust.</li>
+          <li>Sear in screaming-hot cast iron, 45–90 seconds per side.</li>
+          <li>Rest a few minutes, then slice thin against the grain.</li>
+        </ol>
+        <p class="note"><b>Make-ahead:</b> slice and portion for the week — tacos, burrito bowls, or over greens with your cucumber salads.</p>
+      </article>
+
+      <!-- Ribeye -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 4–6</span>
+          <div class="chips"><span class="chip">137°F</span><span class="chip alt">4 hrs</span></div>
+        </div>
+        <h3 class="recipe">Sous Vide Ribeye</h3>
+        <p class="desc">Thick-cut ribeyes, dry-brined overnight, cooked edge to edge, then finished hard in cast iron. Hands-off enough for a weeknight, good enough for an anniversary.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">Salt the night before → 137°F for 4 hrs → pat bone-dry → sear one or two at a time.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">3</span>boneless ribeyes, 1½" thick</li>
+          <li><span class="amt">2¼ tsp</span>kosher salt (¾ tsp per steak)</li>
+          <li><span class="amt">1 tsp</span>black pepper</li>
+          <li><span class="amt">1 tbsp</span>avocado or grapeseed oil (for the pan)</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>The night before, salt and pepper the steaks all over and set them on a rack, uncovered, in the fridge.</li>
+          <li>Bag in a single layer and seal.</li>
+          <li>Sous vide at 137°F for 4 hrs.</li>
+          <li>Remove and pat completely dry.</li>
+          <li>Heat cast iron until smoking, add the oil, and sear 45–60 seconds per side. Work in batches. A crowded pan steams instead of searing.</li>
+          <li>Rest a couple of minutes, then slice.</li>
+        </ol>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Temp options</span>
+          <span class="txt">129°F medium-rare, silkiest fat · 133°F middle ground · 137°F medium, your usual.</span>
+        </div>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Compound butter</span>
+          <span class="txt">4 tbsp soft butter + 1 tbsp parsley + 1 tsp thyme or tarragon + 1 small garlic clove, grated + flaky salt &amp; cracked pepper. Roll in plastic wrap, chill, and set a coin on each steak.</span>
+        </div>
+        <p class="note"><b>Make-ahead:</b> after the bath, ice-bath the bags and refrigerate up to 2 days. Sear straight from the fridge, 60–90 seconds per side. <b>Chuck eye steaks</b> work the same way and cost less.</p>
+      </article>
+
+      <!-- Ranch steak -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 2–3 per lb</span>
+          <div class="chips"><span class="chip">133°F</span><span class="chip alt">18–24 hrs</span></div>
+        </div>
+        <h3 class="recipe">Long-Cook Sous Vide Ranch Steak</h3>
+        <p class="desc">A lean, inexpensive shoulder cut that turns tender with a long, low bath. Start it the day before, and dinner is a five-minute sear.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">133°F for ~20 hrs → pat dry → 45–60 sec per side → slice thin against the grain.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">1–2 lb</span>ranch steak (shoulder center cut)</li>
+          <li><span class="amt">1 tsp</span>kosher salt per lb</li>
+          <li><span class="amt">½ tsp</span>black pepper per lb</li>
+          <li><span class="amt">1 tbsp</span>avocado or grapeseed oil (for the pan)</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Season with salt and pepper, bag, and seal.</li>
+          <li>Sous vide at 133°F for 18–24 hrs. Don't go past 24 hrs, because a lean cut like this turns mushy.</li>
+          <li>Remove and pat completely dry.</li>
+          <li>Sear in screaming-hot cast iron, 45–60 seconds per side. Keep it short so you don't get a gray band.</li>
+          <li>Slice thin against the grain.</li>
+        </ol>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Dialing it in</span>
+          <span class="txt">Temperature sets doneness. Time sets tenderness. If it's still chewy, add hours next time, not degrees. 134–135°F is a bit more tender but closer to medium.</span>
+        </div>
+        <p class="note"><b>Why so long:</b> the steak is safe after a few hours at this temperature. The extra hours are only for texture. Leaner than chuck, so it doesn't need a braise-style cook.</p>
+      </article>
+
+      <!-- Flat iron -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 2–3</span>
+          <div class="chips"><span class="chip">131°F</span><span class="chip alt">2 hrs</span></div>
+        </div>
+        <h3 class="recipe">Sous Vide Flat Iron with Potatoes &amp; Green Beans</h3>
+        <p class="desc">A full weeknight plate. The steak is in the bath while the potatoes roast, and the green beans go straight from the freezer to a hot pan.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">131°F for 2 hrs → potatoes in at 425°F 45 min before → beans hot &amp; fast → sear, slice thin against the grain.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">1⅓ lb</span>flat iron steak</li>
+          <li><span class="amt">1 tsp</span>salt + ½ tsp black pepper (steak)</li>
+          <li><span class="amt">2 tbsp</span>butter, 2 smashed garlic cloves, 1 rosemary or thyme sprig (for the sear)</li>
+          <li><span class="amt">1½ lb</span>baby potatoes, halved</li>
+          <li><span class="amt">2 tbsp</span>olive oil (potatoes)</li>
+          <li><span class="amt">1 tsp</span>salt, ½ tsp pepper, 1 tsp garlic powder (potatoes)</li>
+          <li><span class="amt">12 oz</span>frozen green beans</li>
+          <li><span class="amt">1 tbsp</span>olive oil or butter (beans)</li>
+          <li><span class="amt">1</span>garlic clove, minced, plus lemon or a splash of soy to finish</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Season the steak, bag it, and sous vide at 131°F for 2 hrs.</li>
+          <li>About 45 min before the steak comes out, toss the potatoes with oil, salt, pepper, and garlic powder. Roast at 425°F for 35–40 min, flipping once. Use garlic powder here, because fresh garlic burns at that heat.</li>
+          <li>Green beans go straight from frozen into a hot pan. Don't thaw them and don't crowd them. Sauté 6–8 min, add the garlic for the last minute, then finish with lemon or soy off the heat.</li>
+          <li>Pull the steak and pat it bone-dry. Sear in screaming-hot cast iron with the butter, garlic, and herb, basting, 60–90 seconds per side.</li>
+          <li>Rest 5 min, then slice thin against the grain.</li>
+        </ol>
+        <p class="note"><b>Why 131°F:</b> flat iron is leaner and thinner than ribeye, so above 133°F it starts to dry out. <b>Slicing matters:</b> the grain is pronounced, so cut thin and straight across it.</p>
+      </article>
+
+      <!-- Chicken thighs -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 4</span>
+          <div class="chips"><span class="chip">165°F</span><span class="chip alt">1.5–2 hrs</span></div>
+        </div>
+        <h3 class="recipe">Sous Vide Chicken Thighs for Stir Fry</h3>
+        <p class="desc">Foolproof, juicy thighs that hold up to high-heat stir frying — no drying out the way breast does.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">165°F for 1.5–2 hrs = perfect every time. Anywhere in the range works.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">2 lb</span>boneless skinless chicken thighs</li>
+          <li><span class="amt">1 tsp</span>salt</li>
+          <li><span class="amt">½ tsp</span>black pepper</li>
+          <li><span class="amt">¼ tsp</span><span class="opt">garlic powder (optional)</span></li>
+        </ul>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Soy-ginger upgrade</span>
+          <span class="txt">1 tbsp soy sauce + 1 tbsp ginger juice in the bag. Ginger juice beats ground here — brighter and dissolves evenly. (½ tsp ground ginger in a pinch.)</span>
+        </div>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Season the thighs and bag them.</li>
+          <li>Seal with the water-displacement method (or vacuum seal).</li>
+          <li>Sous vide at 165°F for 1.5–2 hrs.</li>
+          <li>Optional: ice bath 5–10 min to stop cooking and hold texture.</li>
+          <li>Pat dry, cut into bite-sized pieces, and toss into the hot pan at the end just to warm through and pick up flavor.</li>
+        </ol>
+        <p class="note"><b>Make-ahead:</b> cook up to 2 days early and refrigerate in the cooking liquid; reheat gently.</p>
+      </article>
+
+      <!-- Pesto chicken rotini -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 4–6</span>
+          <div class="chips"><span class="chip">150°F</span><span class="chip alt">1.5–2 hrs</span></div>
+        </div>
+        <h3 class="recipe">Pesto Chicken Rotini</h3>
+        <p class="desc">Juicy sous vide chicken breast, blistered tomatoes, and a basil-parsley pesto that clings to every twist. About 25 minutes of hands-on work.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">Chicken 150°F for 1½ hrs → sear → rotini + pesto + pasta water, off the heat. Pesto is 2-1-½-½: 2 oz herbs, 1 garlic clove, ½ cup cheese, ½ cup oil.</span>
+        </div>
+        <p class="block-lbl">Pesto</p>
+        <ul class="ings">
+          <li><span class="amt">1 oz</span>fresh basil leaves (about 1½ packed cups)</li>
+          <li><span class="amt">1 oz</span>flat-leaf parsley, leaves and tender stems</li>
+          <li><span class="amt">1</span>garlic clove</li>
+          <li><span class="amt">¼ cup</span>pine nuts (or walnuts)</li>
+          <li><span class="amt">½ cup</span>Parmesan, freshly grated</li>
+          <li><span class="amt">½ cup</span>olive oil</li>
+          <li><span class="amt">½ tsp</span>kosher salt, plus more to taste</li>
+          <li><span class="amt">1–2 tsp</span>lemon juice, to taste</li>
+        </ul>
+        <p class="block-lbl">Chicken &amp; pasta</p>
+        <ul class="ings">
+          <li><span class="amt">1½ lb</span>boneless skinless chicken breast</li>
+          <li><span class="amt">1½ tsp</span>kosher salt, plus more for pasta water</li>
+          <li><span class="amt">½ tsp</span>black pepper</li>
+          <li><span class="amt">1 lb</span>rotini</li>
+          <li><span class="amt">1 pint</span>cherry tomatoes</li>
+          <li><span class="amt">1 tbsp</span>avocado or grapeseed oil (for the pan)</li>
+          <li><span class="amt">to serve</span>lemon wedges and extra Parmesan</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Season the chicken with salt and pepper and bag it in a single layer.</li>
+          <li>Sous vide at 150°F for 1½ hrs (up to 2 hrs if the breasts are thick).</li>
+          <li>While it cooks, wash the herbs and dry them very well.</li>
+          <li>In a food processor, pulse the garlic, nuts, and salt until fine. Add the basil and parsley and pulse until finely chopped, scraping down as you go. Pulse in the cheese briefly.</li>
+          <li>Scrape into a bowl and stir in the oil and lemon juice by hand. Blade-whipped olive oil can turn bitter.</li>
+          <li>Boil the rotini in salted water. Save 1 cup pasta water, then drain.</li>
+          <li>Pat the chicken very dry and sear in hot oil, about 1 min per side. Rest a few minutes, then slice.</li>
+          <li>Blister the tomatoes in the same pan, 2–3 min.</li>
+          <li>Off the heat, toss the pasta and tomatoes with the pesto and ¼ cup pasta water. Add more water until glossy. Top with the chicken, lemon, and extra Parmesan.</li>
+        </ol>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Mortar &amp; pestle</span>
+          <span class="txt">Best flavor if you have 15 minutes: grind garlic and salt, then nuts, then herbs a handful at a time. Work in the cheese, then the oil.</span>
+        </div>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Add-ins</span>
+          <span class="txt">Fresh mozzarella pearls, or green beans dropped into the pasta pot for the last 4 min.</span>
+        </div>
+        <p class="note"><b>Make-ahead:</b> cook the chicken up to 2 days early, ice-bath the bag, and refrigerate. <b>Extra pesto:</b> freeze in ice cube trays. <b>Leftovers:</b> loosen with a splash of water and eat cold or barely warm so the pesto stays green.</p>
+      </article>
+
+      <!-- Swordfish -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 2</span>
+          <div class="chips"><span class="chip">122°F</span><span class="chip alt">30–40 min</span></div>
+        </div>
+        <h3 class="recipe">Sous Vide Swordfish Steaks</h3>
+        <p class="desc">Dense, meaty steaks cooked precisely sous vide, then finished with a fast cast iron sear for a golden crust.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">122°F for 35 min → pat bone-dry → 1 min per side in a screaming-hot cast iron.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">2</span>swordfish steaks, 1–1.5" thick</li>
+          <li><span class="amt">1 tsp</span>kosher salt</li>
+          <li><span class="amt">½ tsp</span>black pepper</li>
+          <li><span class="amt">1 tbsp</span>olive oil (for the bag)</li>
+          <li><span class="amt">2 tbsp</span>butter</li>
+          <li><span class="amt">2</span>garlic cloves, smashed</li>
+          <li><span class="amt">2</span><span class="opt">fresh thyme or tarragon sprigs</span></li>
+          <li><span class="amt">1</span>lemon, cut into wedges</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Season swordfish with salt and pepper. Vacuum seal in a single layer with the olive oil.</li>
+          <li>Sous vide at 122°F for 30–40 min (see temp options below for other doneness levels).</li>
+          <li>Remove from the bag and pat completely dry — this determines whether you get a real crust.</li>
+          <li>Heat cast iron until just smoking. Add butter, garlic, and thyme (or tarragon). Sear 45–60 seconds per side, basting with the butter, until golden.</li>
+          <li>Rest 2 minutes, then serve with lemon wedges.</li>
+        </ol>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Temp options</span>
+          <span class="txt">104°F/30 min rare (sushi-grade only) · 116°F/30–35 min medium-rare · 122°F/30–40 min medium (recommended) · 130°F/35–40 min medium-well · 140°F/40–45 min well done.</span>
+        </div>
+        <p class="note"><b>Herb swap:</b> tarragon is a classic pairing with fish and butter — sub 2 fresh tarragon sprigs for the thyme (or ½ tsp dried tarragon, since dried is more potent).</p>
+      </article>
+
+      <!-- Tuna -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 3 (or 6 sliced)</span>
+          <div class="chips"><span class="chip">45–60 sec/side</span><span class="chip alt">10 min</span></div>
+        </div>
+        <h3 class="recipe">Seared Yellowfin Tuna</h3>
+        <p class="desc">Sesame-crusted ahi with a ruby center. Sear-first, because tuna cooks in two minutes. Slice over rice bowls or greens, or next to the cucumber salad.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">Pat dry → salt &amp; pepper → smoking-hot cast iron, 45–60 sec per side → slice against the grain.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">3</span>yellowfin tuna steaks, ~0.7 lb each, 1–1.25" thick</li>
+          <li><span class="amt">1½ tsp</span>kosher salt</li>
+          <li><span class="amt">¾ tsp</span>black pepper</li>
+          <li><span class="amt">1 tbsp</span>avocado or grapeseed oil (for the pan)</li>
+          <li><span class="amt">3 tbsp</span><span class="opt">sesame seeds, for the crust (optional)</span></li>
+          <li><span class="amt">1</span>lime, cut into wedges</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Pat the tuna completely dry with paper towels. Dry surface = real crust.</li>
+          <li>Season all sides with salt and pepper. Brush the faces with a thin film of oil and press sesame seeds on firmly, if using. Leave the edges bare.</li>
+          <li>Heat cast iron until just smoking, then add the oil. Use oil, not butter, for this — butter burns at this heat.</li>
+          <li>Sear 45–60 seconds per side (about 10 seconds on the edges). Don't move the fish while it sears. If the seeds darken fast, ease the heat slightly.</li>
+          <li>Rest 2 minutes, slice against the grain, and serve with lime.</li>
+        </ol>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Optional: sous vide first</span>
+          <span class="txt">115°F for 40 min → pat bone-dry → 30 sec per side. Edge-to-edge medium-rare with no gray band, and it can hold while you finish sides. (110°F rare · 125°F medium · skip 135°F+.)</span>
+        </div>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Soy-ginger sauce</span>
+          <span class="txt">2 tbsp soy sauce + 1 tbsp ginger juice + 1 tsp lime juice. A spoonful of the ginger candy syrup makes it sweeter.</span>
+        </div>
+        <p class="note"><b>Safety:</b> low-temp cooking doesn't pasteurize, so use fresh, sushi-grade tuna. <b>Finish:</b> a few drops of toasted sesame oil, or a 10-second butter baste after the second flip.</p>
+      </article>
+
+      <!-- Lentil baked rigatoni -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 6</span>
+          <div class="chips"><span class="chip">425°F</span><span class="chip alt">1 hr 15 min</span></div>
+        </div>
+        <h3 class="recipe">Baked Rigatoni with Red Lentil Sauce</h3>
+        <p class="desc">Red lentils melt into the tomato sauce, so it's thick and hearty with extra protein and nobody can pick them out. Fresh mozzarella on top, broiled until it browns. Family-tested.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">1½ boxes pasta boiled 5 min short + a loose lentil-tomato sauce → mozz on top → 425°F for 20 min, broil 2–3.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">3 tbsp</span>olive oil</li>
+          <li><span class="amt">1</span>medium yellow onion, finely diced</li>
+          <li><span class="amt">1</span>carrot, grated</li>
+          <li><span class="amt">5</span>garlic cloves, thinly sliced</li>
+          <li><span class="amt">2</span><span class="opt">anchovy fillets or 1 tsp fish sauce (optional, adds savory depth)</span></li>
+          <li><span class="amt">2 tbsp</span>tomato paste</li>
+          <li><span class="amt">1 tsp</span>dried oregano</li>
+          <li><span class="amt">½ tsp</span>red pepper flakes</li>
+          <li><span class="amt">¾ cup</span>red lentils, rinsed</li>
+          <li><span class="amt">28 oz</span>can crushed tomatoes</li>
+          <li><span class="amt">14.5 oz</span>can diced tomatoes, with juice</li>
+          <li><span class="amt">2½ cups</span>chicken or vegetable broth (or water)</li>
+          <li><span class="amt">1</span><span class="opt">Parmesan rind (optional)</span></li>
+          <li><span class="amt">1 tsp</span>kosher salt, plus more for pasta water</li>
+          <li><span class="amt">~22 oz</span>rigatoni (1½ boxes Barilla Protein+)</li>
+          <li><span class="amt">2 tbsp</span>butter</li>
+          <li><span class="amt">¾ cup</span>Parmesan, grated (divided)</li>
+          <li><span class="amt">12 oz</span>fresh mozzarella, torn &amp; patted dry</li>
+          <li><span class="amt">¼ cup</span>fresh basil, to finish</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Heat oven to 425°F and put a big pot of salted water on to boil. Tear the mozzarella and set it on paper towels to dry.</li>
+          <li>In a Dutch oven over medium, cook the onion and carrot in olive oil until soft and golden, about 8 min.</li>
+          <li>Add the garlic, anchovies, tomato paste, oregano, and pepper flakes. Cook about 2 min, until the paste turns brick red and starts to stick.</li>
+          <li>Add the lentils, both cans of tomatoes, broth, Parmesan rind, and salt. Simmer partly covered 20–25 min, stirring often, until the lentils fall apart. Keep it a little looser than seems right.</li>
+          <li>Meanwhile, boil the pasta 4–5 min (about 5 min less than the box says). Save 1½ cups pasta water and drain.</li>
+          <li>Take out the rind. Off the heat, stir in the butter and ½ cup Parmesan, then the pasta. Add pasta water until it's glossy and saucy.</li>
+          <li>Transfer to a deep 9x13 if your pot isn't oven-safe. Top with the mozzarella and the remaining Parmesan.</li>
+          <li>Bake 20 min until bubbling, then broil 2–3 min for browned spots. Rest 10 min, finish with torn basil.</li>
+        </ol>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Smoother sauce</span>
+          <span class="txt">Use an immersion blender on the sauce once the lentils break down so they disappear completely. Pull the rind out first, and loosen with pasta water afterward because blended lentils thicken fast.</span>
+        </div>
+        <p class="note"><b>Make-ahead:</b> assemble through step 7, cover, and refrigerate up to 2 days. Bake from cold at 400°F covered for 20 min, then uncovered 15–20 min. Leftovers reheat well because the lentils keep the sauce from drying out.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOUPS ================= -->
+<section class="cat" id="soups">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">02</span>
+      <h2>Soups &amp; Stock</h2>
+      <span class="sub">one pot, mostly waiting</span>
+    </div>
+
+    <div class="grid">
+
+      <!-- Bacon potato leek -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 4</span>
+          <div class="chips"><span class="chip alt">~45 min</span></div>
+        </div>
+        <h3 class="recipe">Bacon Potato-Leek Soup</h3>
+        <p class="desc">The leek soup that doesn't taste like leeks. A slow sweat in bacon fat turns them sweet, and blending with potato hides them completely.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">3 leeks : 2 potatoes : 4 cups broth. Sweat the leeks low in bacon fat 15 min → simmer → blend → bacon on top.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">3</span>medium leeks, white &amp; light green only</li>
+          <li><span class="amt">2</span>medium Yukon Gold potatoes, peeled &amp; cubed</li>
+          <li><span class="amt">3 slices</span>bacon, chopped</li>
+          <li><span class="amt">4 cups</span>chicken broth</li>
+          <li><span class="amt">¼ cup</span><span class="opt">cream or half-and-half (optional)</span></li>
+          <li><span class="amt">to taste</span>salt, pepper &amp; a squeeze of lemon</li>
+          <li><span class="amt">1</span><span class="opt">Parmesan rind (optional)</span></li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Prep the leeks: trim the root and dark tops (save them for stock), halve lengthwise, and slice into ¼" half-moons. Swish in a bowl of cold water and lift them out. Pouring them through a colander puts the grit back on.</li>
+          <li>Render the bacon in the pot until crisp. Pull out the bits and leave the fat.</li>
+          <li>Add the leeks with a pinch of salt. Cook on low for 15 min, until soft and sweet, with no browning. This is the step that fixes the flavor.</li>
+          <li>Add the potatoes, broth, and rind if using. Simmer 15–20 min, until the potatoes are tender.</li>
+          <li>Remove the rind and blend until completely smooth. Stir in the cream, then season with salt, pepper, and lemon.</li>
+          <li>Top with the bacon bits.</li>
+        </ol>
+        <p class="note"><b>Why leek soup tastes bad:</b> undercooked leeks taste grassy and sharp, and dark green tops taste bitter. <b>Easing in:</b> start at 1 leek : 2 potatoes and work up.</p>
+      </article>
+
+      <!-- Ginger chicken rice -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 4</span>
+          <div class="chips"><span class="chip alt">~45 min</span></div>
+        </div>
+        <h3 class="recipe">Ginger Chicken &amp; Rice Soup</h3>
+        <p class="desc">The gentle one, for when someone isn't feeling great. Ginger broth, soft rice, and tender chicken. Skip the garlic, scallions, lemon, and spice until stomachs settle.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">Chicken, rice, and a thumb of ginger in broth, then salt.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">1½ lb</span>boneless skinless chicken thighs</li>
+          <li><span class="amt">8 cups</span>low-sodium chicken broth (2 qt)</li>
+          <li><span class="amt">1 cup</span>white rice</li>
+          <li><span class="amt">2"</span>piece fresh ginger, sliced into coins</li>
+          <li><span class="amt">1</span><span class="opt">small carrot, finely diced (optional)</span></li>
+          <li><span class="amt">1 tsp</span>kosher salt, plus more to taste</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Bring the broth and ginger to a gentle simmer for 10 min.</li>
+          <li>Add the whole thighs and simmer gently 15–20 min, until cooked through (165°F). Lift them out, cool a few minutes, and shred.</li>
+          <li>Add the rice and carrot. Simmer 15–18 min, until the rice is soft.</li>
+          <li>Return the chicken, fish out the ginger coins, and salt to taste.</li>
+        </ol>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Sous vide option</span>
+          <span class="txt">Cook the thighs at 165°F for 1.5–2 hrs, same as the stir-fry thighs, then shred into the broth. Batch them for the week.</span>
+        </div>
+        <p class="note"><b>Make-ahead:</b> rice keeps drinking broth, so store it with extra broth and loosen when reheating. <b>Freezer:</b> freeze the broth and chicken without the rice, and cook fresh rice when you reheat.</p>
+      </article>
+
+      <!-- Stock -->
+      <article class="card" style="grid-column:1/-1;">
+        <div class="card-top">
+          <span class="servings">Scales to your scraps</span>
+          <div class="chips"><span class="chip">bare simmer</span><span class="chip alt">4–6 hrs</span></div>
+        </div>
+        <h3 class="recipe">Stock from Frozen Scraps</h3>
+        <p class="desc">Turn the freezer bag of veggie ends and chicken bones into stock. Almost entirely hands-off.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">Frozen scraps + bones, cover with cold water by 1", barely simmer 4–6 hrs, strain, chill. Salt it later.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">any</span>chicken bones + veggie scraps, straight from frozen</li>
+          <li><span class="amt">~1 qt</span>cold water per lb of bones (enough to cover by 1")</li>
+          <li><span class="amt">1</span>bay leaf</li>
+          <li><span class="amt">a few</span>black peppercorns</li>
+          <li><span class="amt">1 tbsp</span>apple cider vinegar (helps pull out collagen)</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Put the bones and scraps in a big pot straight from the freezer. Cover with cold water by about 1".</li>
+          <li>Bring to a bare simmer over medium, then drop to low. You want small bubbles only. A rolling boil makes it cloudy.</li>
+          <li>Skim foam during the first 30 min, then add the bay leaf, peppercorns, and vinegar.</li>
+          <li>Simmer 4–6 hrs, topping up the water if it drops below the bones.</li>
+          <li>Strain through a fine-mesh sieve and chill. Scrape off the fat cap the next day.</li>
+          <li>Don't salt it now. Salt when you use it, so you can reduce it without it getting too salty.</li>
+        </ol>
+        <div class="hook" style="background:#EAF1EA;border-left-color:var(--herb-bright);">
+          <span class="lbl" style="color:var(--herb);">Scrap bag rules</span>
+          <span class="txt"><b>Yes:</b> onion (skins add color), carrot, celery, leek tops, mushroom stems, parsley stems, garlic. <b>No:</b> broccoli, cabbage, cauliflower, Brussels sprouts (sulfurous) · beets (turns it pink) · potatoes (cloudy) · artichoke, asparagus, turnip, bitter greens, bell peppers (they take over) · lots of citrus or tomato · anything burnt, freezer-burned, sauced, or dairy.</span>
+        </div>
+        <p class="note"><b>Sous vide option:</b> 190°F for 12 hrs in a big bag or jar, completely hands-off.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIDES ================= -->
+<section class="cat" id="sides">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">03</span>
+      <h2>Sides &amp; Salads</h2>
+      <span class="sub">salt first, always</span>
+    </div>
+
+    <div class="grid">
+
+      <!-- Creamy dill -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 4</span>
+          <div class="chips"><span class="chip alt">rest 30 min</span></div>
+        </div>
+        <h3 class="recipe">Creamy Dill Cucumber Salad</h3>
+        <p class="desc">Cool, tangy, herby — great next to grilled proteins and a solid outlet for a cucumber surplus.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">Salt → Dry → Dress → Rest. Roughly 1 cucumber : ¼ cup dressing.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">2</span>English or Persian cucumbers</li>
+          <li><span class="amt">1 tsp</span>kosher salt (to draw out water)</li>
+          <li><span class="amt">½ cup</span>Greek yogurt or sour cream</li>
+          <li><span class="amt">1 tbsp</span>fresh lemon juice</li>
+          <li><span class="amt">1</span>garlic clove, minced or grated</li>
+          <li><span class="amt">2 tbsp</span>fresh dill, chopped (or 1 tsp dried)</li>
+          <li><span class="amt">2 tbsp</span>red onion or shallot, thin</li>
+          <li><span class="amt">1 tsp</span>olive oil</li>
+          <li><span class="amt">to taste</span>salt &amp; black pepper</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Thinly slice cucumbers. Toss with the kosher salt in a colander, rest 15 min, then pat dry — this keeps the dressing creamy, not watery.</li>
+          <li>Whisk yogurt/sour cream, lemon juice, garlic, dill, and olive oil; season.</li>
+          <li>Add the dried cucumbers and onion; toss to coat.</li>
+          <li>Chill at least 30 min. Adjust lemon or salt, garnish with more dill.</li>
+        </ol>
+        <p class="note"><b>Holds:</b> 1–2 days; it releases liquid as it sits, so drain and stir before serving. Yogurt = tangier/lighter, sour cream = richer, half-and-half of each splits the difference.</p>
+      </article>
+
+      <!-- Italian cucumber -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 4</span>
+          <div class="chips"><span class="chip">1:1</span><span class="chip alt">rest 20–30 min</span></div>
+        </div>
+        <h3 class="recipe">Italian Marinated Cucumber Salad</h3>
+        <p class="desc">Bright, tangy, and briny. Gets better as it sits. Good next to pasta, grilled chicken, or anything off the grill.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">Salt → Whisk → Toss → Wait. 3 tbsp red wine vinegar + 3 tbsp olive oil per 2 cucumbers.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">2</span>English or Persian cucumbers</li>
+          <li><span class="amt">1 tsp</span>kosher salt (to draw out water)</li>
+          <li><span class="amt">½</span>medium red onion, thinly sliced</li>
+          <li><span class="amt">1 cup</span><span class="opt">cherry tomatoes, halved (optional but recommended)</span></li>
+          <li><span class="amt">3 tbsp</span>red wine vinegar</li>
+          <li><span class="amt">3 tbsp</span>olive oil</li>
+          <li><span class="amt">1 tsp</span>dried oregano</li>
+          <li><span class="amt">½ tsp</span>garlic powder (or 1 small clove, minced)</li>
+          <li><span class="amt">½ tsp</span>sugar or honey</li>
+          <li><span class="amt">to taste</span>salt &amp; black pepper</li>
+          <li><span class="amt">¼ cup</span><span class="opt">fresh basil or parsley, torn (optional)</span></li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Thinly slice the cucumbers, toss with the kosher salt in a colander, rest 15 min, and pat dry. Same move as the dill salad.</li>
+          <li>Whisk the vinegar, oil, oregano, garlic powder, and sugar. Season. It should taste punchy and a little sharp, because the cucumbers mellow it.</li>
+          <li>Combine the cucumbers, onion, and tomatoes. Pour the marinade over and toss.</li>
+          <li>Marinate 20–30 min at room temp, or up to a few hours in the fridge. Toss again and top with herbs.</li>
+        </ol>
+        <p class="note"><b>Add-ins:</b> pepperoncini, black olives, cubed fresh mozzarella, or a pinch of red pepper flakes. <b>Holds:</b> 2 days, and the onions and cucumbers get more pickled and better as they sit.</p>
+      </article>
+
+      <!-- Guac -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 4</span>
+          <div class="chips"><span class="chip alt">10 min</span></div>
+        </div>
+        <h3 class="recipe">Easy Everyday Guacamole</h3>
+        <p class="desc">Taco night, burrito bowls, on toast, or over grilled chicken and eggs. Ten minutes, no fuss.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">3 avocados : 1 lime : ½ tsp salt, then fold in whatever fresh stuff you have.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">3</span>ripe avocados</li>
+          <li><span class="amt">1</span>lime, juiced</li>
+          <li><span class="amt">½ tsp</span>salt</li>
+          <li><span class="amt">½</span>small white onion, finely diced</li>
+          <li><span class="amt">1</span>Roma tomato, diced</li>
+          <li><span class="amt">1</span>garlic clove, minced</li>
+          <li><span class="amt">3 tbsp</span>cilantro, chopped</li>
+          <li><span class="amt">½</span><span class="opt">jalapeño, seeded &amp; minced</span></li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Scoop avocados into a bowl and mash to your texture — chunky or smooth.</li>
+          <li>Stir in lime juice and salt (the lime also keeps it from browning).</li>
+          <li>Fold in onion, tomato, garlic, cilantro, and jalapeño.</li>
+          <li>Taste, adjust, and let sit 5 min for the flavors to come together.</li>
+        </ol>
+        <p class="note"><b>Note:</b> avocado + lime + salt alone is genuinely good — the rest is bonus. Press plastic wrap onto the surface to store; air is what browns it.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SWEETS ================= -->
+<section class="cat" id="sweets">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">04</span>
+      <h2>Sweets</h2>
+      <span class="sub">a stovetop project</span>
+    </div>
+
+    <div class="grid single">
+
+      <!-- Ginger candy -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Makes ~1½ cups</span>
+          <div class="chips"><span class="chip alt">simmer 40–45 min</span></div>
+        </div>
+        <h3 class="recipe">Crystallized Ginger Candy</h3>
+        <p class="desc">Chewy, spicy-sweet ginger coated in sugar — snack, digestion aid, or baking ingredient.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">Slice → blanch 2–3× → simmer in 1:1 sugar-water ~40–45 min → coat in sugar.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">½ lb</span>fresh ginger root, peeled</li>
+          <li><span class="amt">1½ cups</span>granulated sugar (for simmering)</li>
+          <li><span class="amt">1½ cups</span>water</li>
+          <li><span class="amt">½ cup</span>granulated sugar (for coating)</li>
+          <li><span class="amt">1 pinch</span>salt</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Slice ginger into ¼-inch coins (or matchsticks). Uniform pieces cook evenly.</li>
+          <li>Cover with cold water, bring to a boil, drain. Repeat 2–3× to tame the heat — skip rounds if you love it fiery.</li>
+          <li>Combine the 1½ cups sugar, water, and salt; add the ginger. Boil, then gentle simmer ~40–45 min until the syrup is jammy and the ginger looks translucent.</li>
+          <li>Lift the pieces onto a wire rack set over a sheet pan, single layer.</li>
+          <li>While still tacky, toss in the ½ cup sugar to coat. Let dry.</li>
+        </ol>
+        <p class="note"><b>Don't toss the syrup:</b> the leftover ginger syrup is gold in your soy-ginger marinades or a spa water. <b>Sous vide angle:</b> it can't hit candy temps, but you can infuse the ginger at 185°F for 2–3 hrs before finishing the syrup on the stovetop.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIPS ================= -->
+<section class="cat" id="sips">
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="num">05</span>
+      <h2>Sips</h2>
+      <span class="sub">juicing &amp; hydration</span>
+    </div>
+
+    <div class="grid">
+
+      <!-- Cashew milk -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">~1½–2 cups / batch</span>
+          <div class="chips"><span class="chip">1:1 ratio</span></div>
+        </div>
+        <h3 class="recipe">Cashew Milk</h3>
+        <p class="desc">On the Kuvings Hands-Free juicer. Creamy, quick, and the ratio couldn't be simpler.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">1:1 soaked cashews to water. That's the whole ratio.</span>
+        </div>
+        <p class="block-lbl">Ingredients</p>
+        <ul class="ings">
+          <li><span class="amt">1 cup</span>raw cashews, soaked</li>
+          <li><span class="amt">1 cup</span>water</li>
+          <li><span class="amt">opt.</span><span class="opt">1–2 medjool dates (through machine) or 1 tbsp maple (after)</span></li>
+          <li><span class="amt">opt.</span><span class="opt">½ tsp vanilla, ¼ tsp cinnamon, or pinch salt (stir in after)</span></li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Soak the cashews: 8+ hrs cold water for creamiest, or 15–20 min in boiling water as a shortcut.</li>
+          <li>Alternate small handfuls of cashews and small pours of water into the hopper — roughly equal each time. Don't dump it all in at once; that's what keeps the machine from jamming.</li>
+          <li>Feed dates (or hemp seeds) in with the last few batches of cashews.</li>
+          <li>Stir vanilla, cinnamon, salt, or liquid sweetener into the finished milk — don't run those through the machine.</li>
+          <li>Store in the fridge up to 4 days; shake before use.</li>
+          <li>Clean immediately — flush a cup of plain water through first, then hand wash. Cashew residue dries fast.</li>
+        </ol>
+        <p class="note"><b>Session order:</b> veggies first, then cashew milk, then full cleanup — start the cashews soaking while you juice the veg.</p>
+      </article>
+
+      <!-- Chia pudding -->
+      <article class="card">
+        <div class="card-top">
+          <span class="servings">Serves 2</span>
+          <div class="chips"><span class="chip">4:1</span><span class="chip alt">overnight</span></div>
+        </div>
+        <h3 class="recipe">Overnight Chia Seed Pudding</h3>
+        <p class="desc">Sets while you sleep, zero morning effort. Top with fruit, granola, honey, or a spoon of peanut butter.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">¼ cup chia per 1 cup milk, per serving. Scale straight up from there.</span>
+        </div>
+        <p class="block-lbl">Ingredients <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-soft);">(2 servings)</span></p>
+        <ul class="ings">
+          <li><span class="amt">2 cups</span>oat milk (16 fl oz)</li>
+          <li><span class="amt">½ cup</span>chia seeds (4 fl oz)</li>
+          <li><span class="amt">½ tsp</span>vanilla extract</li>
+          <li><span class="amt">1 pinch</span>salt</li>
+        </ul>
+        <p class="block-lbl">Method</p>
+        <ol class="steps">
+          <li>Combine everything in a jar and stir well.</li>
+          <li>After 5 min, stir again to break up any clumps.</li>
+          <li>Cover and refrigerate at least 4 hrs, or overnight.</li>
+          <li>Too thick in the morning? Stir in a splash more milk.</li>
+        </ol>
+        <p class="note"><b>Ratio note:</b> ¼ cup chia to 1 cup milk (about 4:1 liquid-to-chia) is what sets into a spoonable pudding rather than a paste.</p>
+      </article>
+
+      <!-- Juice base -->
+      <article class="card" style="grid-column:1/-1;">
+        <div class="card-top">
+          <span class="servings">Any batch size</span>
+          <div class="chips"><span class="chip">3 : 1 + ginger</span></div>
+        </div>
+        <h3 class="recipe">Everyday Veggie Juice Base</h3>
+        <p class="desc">The everyday Kuvings juice. A repeatable base to build the habit on, with boosters and greens to rotate in.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">2–3 parts celery or carrot : 1 part cucumber : a thumb of ginger. Want it sweeter? Add more carrot.</span>
+        </div>
+        <p class="block-lbl">Build it</p>
+        <ul class="ings">
+          <li><span class="amt">base</span>celery, carrot, cucumber: mild, hydrating, easy on the machine</li>
+          <li><span class="amt">boost</span>ginger (a thumb goes a long way), beet (start with ¼), turmeric root</li>
+          <li><span class="amt">greens</span>kale, spinach, parsley, romaine: balance them with carrot or apple</li>
+        </ul>
+        <p class="block-lbl">Kuvings tips</p>
+        <ol class="steps">
+          <li>Strip kale off its center stem first. Pinch the base and pull down. Thick stems jam or slow the auger.</li>
+          <li>Wrap leafy greens loosely around a carrot or celery stalk before feeding them in, so the machine has something solid to grip.</li>
+          <li>Juice the veggies first, then cashew milk, then do the full cleanup.</li>
+        </ol>
+        <p class="note"><b>Good combo:</b> kale + carrot + ginger. <b>Kale stems don't go in the stock bag.</b> Kale is a brassica and makes stock taste sulfurous.</p>
+      </article>
+
+      <!-- Spa waters -->
+      <article class="card" style="grid-column:1/-1;">
+        <div class="card-top">
+          <span class="servings">17 combos · 2 cups water each</span>
+          <div class="chips"><span class="chip alt">rotate 2–3 weekly</span></div>
+        </div>
+        <h3 class="recipe">Spa Waters</h3>
+        <p class="desc">Everyday hydration you can actually keep up with. Every one starts with 2 cups water — just add the fruit and herbs below. <span class="pin">●</span> marks the extra-pretty, Pinterest-worthy ones.</p>
+        <div class="hook">
+          <span class="lbl">The simple version</span>
+          <span class="txt">2 cups water + one fruit + one herb. Make it in the morning, drink within 24 hrs.</span>
+        </div>
+        <div class="spa-grid">
+          <div class="spa"><span class="n">01</span><span class="name">Lemon Mint Refresh</span><span class="rec">4 thin lemon slices + 6–8 mint leaves</span></div>
+          <div class="spa"><span class="n">02</span><span class="name">Strawberry Basil <span class="pin">●</span></span><span class="rec">5–6 sliced strawberries + 4–5 basil leaves · rest 30 min</span></div>
+          <div class="spa"><span class="n">03</span><span class="name">Cucumber Lime Classic</span><span class="rec">½ cucumber, sliced + 1 lime, sliced</span></div>
+          <div class="spa"><span class="n">04</span><span class="name">Watermelon Rosemary</span><span class="rec">1 cup diced watermelon + 1 small rosemary sprig</span></div>
+          <div class="spa"><span class="n">05</span><span class="name">Blueberry Lavender <span class="pin">●</span></span><span class="rec">½ cup blueberries + 3–4 dried lavender buds · steep 1 hr</span></div>
+          <div class="spa"><span class="n">06</span><span class="name">Orange Ginger</span><span class="rec">4 orange slices + 3–4 thin ginger slices</span></div>
+          <div class="spa"><span class="n">07</span><span class="name">Pineapple Coconut</span><span class="rec">1 cup pineapple chunks + 2 tbsp coconut flakes</span></div>
+          <div class="spa"><span class="n">08</span><span class="name">Apple Cinnamon</span><span class="rec">4–5 thin apple slices + 1 cinnamon stick</span></div>
+          <div class="spa"><span class="n">09</span><span class="name">Cranberry Orange</span><span class="rec">¼ cup fresh cranberries + 3 orange slices</span></div>
+          <div class="spa"><span class="n">10</span><span class="name">Kiwi Mint</span><span class="rec">2 kiwis, sliced + 8–10 mint leaves</span></div>
+          <div class="spa"><span class="n">11</span><span class="name">Peach Thyme</span><span class="rec">3–4 peach slices + 1 small thyme sprig</span></div>
+          <div class="spa"><span class="n">12</span><span class="name">Blackberry Sage <span class="pin">●</span></span><span class="rec">½ cup blackberries + 4–5 sage leaves · muddle</span></div>
+          <div class="spa"><span class="n">13</span><span class="name">Lemon Cucumber Ginger</span><span class="rec">½ cucumber + 3 lemon slices + 2–3 ginger slices</span></div>
+          <div class="spa"><span class="n">14</span><span class="name">Raspberry Lemon</span><span class="rec">½ cup raspberries + 3 lemon slices</span></div>
+          <div class="spa"><span class="n">15</span><span class="name">Green Grape Honeydew</span><span class="rec">½ cup green grapes + ½ cup diced honeydew</span></div>
+          <div class="spa"><span class="n">16</span><span class="name">Mango Turmeric</span><span class="rec">1 cup diced mango + ¼ tsp turmeric powder</span></div>
+          <div class="spa"><span class="n">17</span><span class="name">Vanilla Chamomile</span><span class="rec">1 chamomile tea bag, steeped &amp; chilled + ¼ tsp vanilla</span></div>
+        </div>
+        <p class="note"><b>Daily use:</b> berries and citrus last longest; delicate herbs like mint are best same-day. Room-temp water absorbs flavor faster; cold water stays prettier longer. Prep a pitcher on Sunday for easy weekday grabbing.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Scott's Kitchen Index</b> — 20 recipes, imperial, weeknight-tested.</span>
+    <span>Salt first. Pat dry. Slice against the grain.</span>
+  </div>
+</footer>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.08, rootMargin:'0px 0px -40px 0px'});
+    cards.forEach(c=>io.observe(c));
+  } else {
+    cards.forEach(c=>c.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
